@@ -1,0 +1,8 @@
+Package: libmu2e-tracker-messaging
+Version: %%VERSION%%
+Architecture: arm64
+Essential: no
+Priority: optional
+Depends:
+Maintainer: ejc3@lbl.gov
+Description: Self-describing block-based binary messaging routines.
