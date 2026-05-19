@@ -56,10 +56,12 @@ mkdir -p "${python}"    || exit_on_error "failed to make python subdirectory"
 library="${project}.so"
 header="Messages.h"
 module='MessagingConnection.py'
+nodule='MessagingProtocol.py'
 make || exit_on_error "compilation failed"
 rsync ${library} ${lib}         || exit_on_error "failed to copy shared library"
 rsync ${header} ${include}      || exit_on_error "failed to copy header file"
 rsync ${module} ${python}       || exit_on_error "failed to copy python module"
+rsync ${nodule} ${python}       || exit_on_error "failed to copy python module"
 rsync ${postinst} ${control}    || exit_on_error "failed to copy postinstall script"
 echo ${commit} >"${etc}/commit" || exit_on_error "failed to cache commit hash"
 sed "s,%%VERSION%%,${version}," "${template}" >"${control}/control" \

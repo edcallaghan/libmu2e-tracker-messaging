@@ -2,3 +2,4 @@
 lib="${wd}/usr/lib"
 python="${lib}/python3/dist-packages/MessagingConnection"
 echo 'from MessagingConnection.MessagingConnection import MessagingConnection' >"${python}/__init__.py"
+echo 'from MessagingConnection.MessagingProtocol import MessagingProtocol' >>"${python}/__init__.py"
